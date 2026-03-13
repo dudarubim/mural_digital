@@ -8,6 +8,44 @@ const headers = {
     "Authorization": `Bearer ${SUPABASE_KEY}`
 };
 
+//login de acesso
+async function login() {
+    const email = document.getElementById("email").value;
+    const senha = document.getElementById("senha").value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: senha
+    });
+
+    if (error) {
+        alert("Erro no login");
+        return;
+    }
+
+    verificarPerfil();
+}
+
+//verificar se é D ou E
+async function verificarPerfil() {
+    const user = (await supabase.auth.getUser()).data.user;
+    if (!user) return;
+
+    const { data } = await supabase
+        .from("perfis")
+        .select("tipo")
+        .eq("id", user.id)
+        .single();
+
+    document.getElementById("tipoUsuario").innerText =
+        "Tipo de usuário: " + data.tipo;
+
+    if (data.tipo === "aluno") {
+        document.querySelector(".formulario").style.display = "none";
+    }
+}
+verificarPerfil();
+
 // CARREGAR AVISOS
 async function carregarAvisos() {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/avisos?select=*`, {

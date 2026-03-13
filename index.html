@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <title>Mural Digital Escolar</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
+
         <h1>Mural Digital da Escola</h1>
         <p>Avisos e comunicados importantes</p>
     </header>
 
     <main>
+        <section class="login">
+            <h2>Login</h2>
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="senha" placeholder="Senha">
+            <button onclick="login()">Entrar</button>
+            <p id="tipoUsuario"></p>
+        </section>
         <section class="formulario">
             <h2>Novo Aviso</h2>
             <input type="text" id="titulo" placeholder="Título do aviso">
@@ -32,4 +42,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
