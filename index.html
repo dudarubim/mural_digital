@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mural Digital Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Mural Digital da Escola</h1>
+        <p>Avisos e comunicados importantes</p>
+    </header>
+
+    <main>
+        <section class="formulario">
+            <h2>Novo Aviso</h2>
+            <input type="text" id="titulo" placeholder="Título do aviso">
+            <textarea id="conteudo" placeholder="Descrição do aviso"></textarea>
+            <button onclick="adicionarAviso()">Publicar</button>
+        </section>
+
+        <section class="mural">
+            <h2>Avisos</h2>
+            <div id="avisos"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Mural Digital Escolar © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
