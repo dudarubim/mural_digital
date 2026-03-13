@@ -1,6 +1,6 @@
 // CONFIGURAÇÃO DO SUPABASE
-const SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
-const SUPABASE_KEY = "SUA-CHAVE-AQUI";
+const SUPABASE_URL = "https://yspwhisukjpzclphlian.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kU4BLZzFsCGF5uWAnAv-ew_dYPNG3Tw";
 
 const headers = {
     "Content-Type": "application/json",
