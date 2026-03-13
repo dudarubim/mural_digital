@@ -19,14 +19,14 @@ async function carregarAvisos() {
     avisosDiv.innerHTML = "";
 
     dados.forEach(aviso => {
-        avisosDiv.innerHTML += `
-            <div class="aviso">
-                <h3>${aviso.titulo}</h3>
-                <p>${aviso.conteudo}</p>
-            </div>
-        `;
-    });
-}
+    avisosDiv.innerHTML += `
+        <div class="aviso">
+            <h3>${aviso.titulo}</h3>
+            <p>${aviso.conteudo}</p>
+            <button onclick="excluirAviso(${aviso.id})">Excluir</button>
+        </div>
+    `;})
+};
 
 // ADICIONAR AVISO
 async function adicionarAviso() {
@@ -55,3 +55,16 @@ async function adicionarAviso() {
 
 // INICIAR
 carregarAvisos();
+
+//excluir avisos
+async function excluirAviso(id) {
+    const confirmar = confirm("Deseja realmente excluir este aviso?");
+    if (!confirmar) return;
+
+    await fetch(`${SUPABASE_URL}/rest/v1/avisos?id=eq.${id}`, {
+        method: "DELETE",
+        headers: headers
+    });
+
+    carregarAvisos();
+}

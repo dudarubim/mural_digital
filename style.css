@@ -59,3 +59,12 @@ footer {
     padding: 10px;
     background-color: #ddd;
 }
+
+.aviso button {
+    background-color: #e74c3c;
+    margin-top: 5px;
+}
+
+.aviso button:hover {
+    background-color: #c0392b;
+}
