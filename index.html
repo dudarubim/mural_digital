@@ -16,25 +16,33 @@
     </header>
 
     <main>
-        <section class="login">
-            <h2>Login</h2>
-            <input type="email" id="email" placeholder="Email">
-            <input type="password" id="senha" placeholder="Senha">
-            <button onclick="login()">Entrar</button>
-            <p id="tipoUsuario"></p>
-        </section>
-        <section class="formulario">
+
+    <!-- ABAS -->
+    <div class="abas">
+        <button class="aba ativa" onclick="abrirAba('novoAviso')">Novo Aviso</button>
+        <button class="aba" onclick="abrirAba('listaAvisos')">Avisos</button>
+    </div>
+
+    <!-- ABA NOVO AVISO -->
+    <section id="novoAviso" class="conteudo-aba ativa">
+        <div class="formulario">
             <h2>Novo Aviso</h2>
             <input type="text" id="titulo" placeholder="Título do aviso">
             <textarea id="conteudo" placeholder="Descrição do aviso"></textarea>
             <button onclick="adicionarAviso()">Publicar</button>
-        </section>
+        </div>
+    </section>
 
-        <section class="mural">
+    <!-- ABA LISTA DE AVISOS -->
+    <section id="listaAvisos" class="conteudo-aba">
+        <div class="mural">
             <h2>Avisos</h2>
+            <input type="text" id="pesquisa" placeholder="Pesquisar avisos..." onkeyup="filtrarAvisos()">
             <div id="avisos"></div>
-        </section>
-    </main>
+        </div>
+    </section>
+
+</main>
 
     <footer>
         <p>Mural Digital Escolar © 2026</p>
